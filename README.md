@@ -1,4 +1,4 @@
-# React E-commerce – DevOps Capstone
+# React E-commerce – DevOps
 
 ## Project Overview
 
@@ -58,25 +58,30 @@ Application URL:
 
 ## CI/CD
 
-- dev branch: Build and publish development Docker images.
-- master branch: Build and publish production Docker images.
-- Jenkins will automate build, validation, image publishing and deployment.
+- dev branch: Builds and publishes development Docker images.
+- master branch: Builds and publishes production Docker images.
+- Jenkins Multibranch Pipeline automatically detects branch changes.
+- Jenkins builds Docker images and pushes them to Docker Hub.
+- Kubernetes deployment is managed separately using K3s manifests.
 
 ## Monitoring
 
-Amazon CloudWatch will be used for application and infrastructure monitoring.
-CloudWatch Alarms and Amazon SNS will support downtime notifications.
+Amazon CloudWatch monitors EC2 infrastructure metrics.
+
+- Metric: EC2 CPU Utilization
+- Alarm: React-Ecommerce-EC2-High-CPU
+- Threshold: Greater than 80%
+- Evaluation period: 5 minutes
+- Notification service: Amazon SNS
+- SNS email subscription: Confirmed
+
+CloudWatch provides infrastructure-level monitoring and CPU threshold notifications.
 
 ## Security
 
 - Credentials must not be committed to GitHub.
 - Environment files and private keys are excluded using .gitignore.
 - Production Docker Hub repository will be private.
-
-## Project Status
-
-Application containerization and local Docker deployment completed.
-CI/CD, Kubernetes, AWS integration and CloudWatch configuration are pending.
 
 ## Deployment Status
 
@@ -95,6 +100,11 @@ CI/CD, Kubernetes, AWS integration and CloudWatch configuration are pending.
 | Kubernetes NodePort Service | Active |
 | AWS CloudWatch CPU alarm | Configured |
 | SNS email notifications | Confirmed |
+| AWS Application Load Balancer | Active |
+| ALB HTTP Listener (Port 80) | Configured |
+| ALB Target Group | Healthy |
+| Public Application Access through ALB | Verified |
+
 
 ## Application URLs
 
@@ -118,3 +128,42 @@ AWS CloudWatch monitors EC2 CPU utilization.
 - Service: react-ecommerce-service
 - Service type: NodePort
 - NodePort: 30080
+
+
+## AWS Application Load Balancer
+
+An AWS Application Load Balancer (ALB) provides public access to the React E-commerce application and forwards incoming traffic to the Kubernetes NodePort service.
+
+### Configuration
+
+- Load Balancer: react-ecommerce-alb
+- Type: Application Load Balancer
+- Scheme: Internet-facing
+- Listener: HTTP port 80
+- Target Group: react-ecommerce-tg
+- Target Type: Instance
+- Target Port: 30080
+- Health Check Path: /
+- Target Health: Healthy
+
+### Traffic Flow
+
+Internet Users
+    |
+    v
+AWS Application Load Balancer (HTTP:80)
+    |
+    v
+EC2 Instance (HTTP:30080)
+    |
+    v
+Kubernetes NodePort Service (30080)
+    |
+    v
+React E-commerce Pod (Port 80)
+
+### Application URL
+
+http://react-ecommerce-alb-430998127.ap-south-1.elb.amazonaws.com
+
+The ALB forwards incoming requests to the EC2 instance on port 30080, where the Kubernetes NodePort service routes traffic to the React application Pod.
