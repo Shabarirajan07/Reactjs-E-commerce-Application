@@ -1,4 +1,4 @@
-# React E-commerce – DevOps Capstone
+# React E-commerce – DevOps
 
 ## Project Overview
 
@@ -72,11 +72,6 @@ CloudWatch Alarms and Amazon SNS will support downtime notifications.
 - Credentials must not be committed to GitHub.
 - Environment files and private keys are excluded using .gitignore.
 - Production Docker Hub repository will be private.
-
-## Project Status
-
-Application containerization and local Docker deployment completed.
-CI/CD, Kubernetes, AWS integration and CloudWatch configuration are pending.
 
 ## Deployment Status
 
