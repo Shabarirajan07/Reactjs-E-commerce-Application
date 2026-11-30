@@ -1,0 +1,10 @@
+services:
+  ecommerce:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: react-ecommerce:latest
+    container_name: react-ecommerce
+    ports:
+      - "80:80"
+    restart: unless-stopped
