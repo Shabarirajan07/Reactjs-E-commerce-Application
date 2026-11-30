@@ -77,3 +77,44 @@ CloudWatch Alarms and Amazon SNS will support downtime notifications.
 
 Application containerization and local Docker deployment completed.
 CI/CD, Kubernetes, AWS integration and CloudWatch configuration are pending.
+
+## Deployment Status
+
+| Component | Status |
+|---|---|
+| React E-commerce application | Deployed |
+| Docker image build | Successful |
+| Docker Compose | Configured |
+| GitHub dev branch | Pushed |
+| GitHub master branch | Pushed |
+| Docker Hub dev image | Public |
+| Docker Hub prod image | Private |
+| Jenkins CI/CD | Successful |
+| K3s Kubernetes cluster | Ready |
+| Kubernetes Deployment | Running |
+| Kubernetes NodePort Service | Active |
+| AWS CloudWatch CPU alarm | Configured |
+| SNS email notifications | Confirmed |
+
+## Application URLs
+
+- Docker deployment: http://13.201.23.32
+- Kubernetes deployment: http://13.201.23.32:30080
+- Jenkins dashboard: http://13.201.23.32:8082
+
+## Monitoring
+
+AWS CloudWatch monitors EC2 CPU utilization.
+
+- Alarm: React-Ecommerce-EC2-High-CPU
+- Threshold: Greater than 80%
+- Evaluation period: 5 minutes
+- Notifications: Amazon SNS email
+
+## Kubernetes
+
+- Distribution: K3s
+- Deployment: react-ecommerce
+- Service: react-ecommerce-service
+- Service type: NodePort
+- NodePort: 30080
